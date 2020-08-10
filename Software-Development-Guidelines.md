@@ -18,3 +18,19 @@ This software will be described in this format
 > > Description of function 2
 > * **Function n**(arg1, arg2, arg_n)
 > > Description of function n
+
+***
+
+## PropertyGroupShell(PropertyGroup)
+
+***
+
+## OperatorShell(Operator)
+
+***
+
+## PanelShell(Panel)
+
+***
+
+## RAD_GUI_FACTORY
