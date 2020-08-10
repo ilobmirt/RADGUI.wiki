@@ -48,12 +48,12 @@ This software will be described in this format
 ## RAD_GUI_FACTORY
 
 ### Variables
-> * **dictJSONContent**
-> > Description of dictJSONContent
-> * **arrDynamicClasses**
-> > Description of arrDynamicClasses
-> * **arrManualClasses**
-> > Description of arrManualClasses
+* **dictJSONContent**
+> Description of dictJSONContent
+* **arrDynamicClasses**
+> Description of arrDynamicClasses
+* **arrManualClasses**
+> Description of arrManualClasses
 ### Functions
 * **DrawJSONInterpreter**(source,context,dictInstructions = {})
 > Description of DrawJSONInterpreter
