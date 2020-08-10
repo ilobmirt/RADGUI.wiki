@@ -23,14 +23,49 @@ This software will be described in this format
 
 ## PropertyGroupShell(PropertyGroup)
 
+### Variables
+
+### Functions
+
 ***
 
 ## OperatorShell(Operator)
+
+### Variables
+
+### Functions
 
 ***
 
 ## PanelShell(Panel)
 
+### Variables
+
+### Functions
+
 ***
 
 ## RAD_GUI_FACTORY
+
+### Variables
+> * **dictJSONContent**
+> > Description of dictJSONContent
+> * **arrDynamicClasses**
+> > Description of arrDynamicClasses
+> * **arrManualClasses**
+> > Description of arrManualClasses
+### Functions
+* **DrawJSONInterpreter**(source,context,dictInstructions = {})
+> Description of DrawJSONInterpreter
+* **BuildProperties**(cls,dictInput)
+> Description of BuildProperties
+* **BuildOperator**(cls,dictInput)
+> Description of BuildOperator
+* **BuildPanel**(cls,dictInput)
+> Description of BuildPanel
+* **LoadJSON**(cls,strInputJSONFile = "")
+> Description of LoadJSON
+* **register**(cls,arrInputClassList = [])
+> Description of register
+* **unregister**(cls)
+> Description of unregister
