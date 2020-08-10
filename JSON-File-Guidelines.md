@@ -1,0 +1,1 @@
+The RADGUI library makes use of JSON Files to create dynamic and flexible user interfaces for every Blender Python project. To do this, there are guidelines to the structure of these files.
