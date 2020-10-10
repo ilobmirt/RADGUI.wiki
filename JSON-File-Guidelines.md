@@ -7,3 +7,41 @@ For general guidelines on the JSON file format, see [w3schools - JSON](https://w
 ## ITEM TYPES
 
 There are X Types of items within a JSON file used by the RADGUI library.
+These items are defined through the **TYPE** property
+
+* CONFIG / CONFIGURATION / SETTINGS
+* PANEL
+* PROPERTIES
+* OPERATOR
+
+***
+## CONFIG / CONFIGURATION / SETTINGS
+This type of item specifies the behavior of the program.
+
+* ### TYPE - STRING
+Should equal "CONFIG", "CONFIGURATION", or "SETTINGS"
+
+* ### CONSOLE_FILTER - DICT[STRING:NUMBER]
+Limits the output of RADGUI_CONSOLE debug output to only include the provided tags within the supplied detail level. Higher Numbers allow for more detailed console output from that tag
+
+* ### EVENTS - DICT[STRING:ANY]
+This defines for RADGUI_EVENT_MANAGER what events will be tied in with the functions that are meant to handle them. So that whenever parts of the interface are interacted with in the GUI, the event manager can intelligently pass the information of the event to the function
+> * **STRICT - BOOLEAN (FALSE)**
+>
+> By default (False), RADGUI_EVENT_MANAGER will do its best to find every function that matches the name given to it. This helps for those writing out JSON files by hand rather than generating the references by program. With STRICT being True, the reference to the function has to be exact. There also has to be exactly one function found with this reference otherwise registering the event will fail.
+>
+> * **ASSOCIATIONS - DICT[STRING:LIST[DICT[STRING:ANY]]]**
+>
+>Each key in this dictionary is a reference to the function that will handle the event. Its format is "MODULE.CLASS.FUNCTION". The Value associated with the key is a list of dictionaries that define the events that would call that function. If one of the dictionaries in that list is a subset or a perfect match of the event passed to RADGUI_EVENT_MANAGER, the function would get called
+
+***
+## PANEL
+This type of item defines a panel object. 
+
+***
+## PROPERTIES
+This type of item defines a property group object where a collection of variables meant for user interaction can be stored.
+
+***
+## OPERATOR
+This type of item defines a style of button used in the project interface.
