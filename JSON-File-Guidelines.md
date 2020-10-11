@@ -42,6 +42,32 @@ This type of item defines a panel object.
 ## PROPERTIES
 This type of item defines a property group object where a collection of variables meant for user interaction can be stored.
 
+* ### TYPE - STRING
+Should equal "PROPERTIES"
+
+* ### DOMAIN - STRING
+Represents the name of the domain the variables are referenced
+
+* ### SCOPE - STRING
+Variables defined within this structure will be tied to something in the project.
+
+- - **SCENE:** the variables will be associated with the current scene. Perfect for more global variables a user can work with in the UI.
+
+- - **OBJECT:** the variables will be associated with the currently selected object and will change based on which object is selected
+
+* ## CONTENT - LIST[DICT[STRING:ANY]]
+This defines all the variables associated with the properties group. Each Dictionary defining a variable.
+
+> **NAME - STRING**  
+>The name of the variable within the property.
+>
+> **TYPE - STRING**  
+>The type associated with the  variable.  
+> > * STRING
+> > * INTEGER
+> > * FLOAT
+> > * BOOL
+
 ***
 ## OPERATOR
 This type of item defines a style of button used in the project interface.
