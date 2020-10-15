@@ -6,7 +6,7 @@ For general guidelines on the JSON file format, see [w3schools - JSON](https://w
 ***
 ## ITEM TYPES
 
-There are X Types of items within a JSON file used by the RADGUI library.
+There are 4 Types of items within a JSON file used by the RADGUI library.
 These items are defined through the **TYPE** property
 
 * CONFIG / CONFIGURATION / SETTINGS
@@ -71,3 +71,18 @@ This defines all the variables associated with the properties group. Each Dictio
 ***
 ## OPERATOR
 This type of item defines a style of button used in the project interface.
+
+* ### TYPE - STRING
+Should equal "OPERATOR"
+
+* ### TEXT - STRING
+Represents the default text of any button made with this default button template
+
+* ### DOMAIN - STRING
+Used for referencing the Operator definition in the file
+
+* ### CLASS - STRING
+Used for referencing the Operator definition in the file
+
+Operators are referenced through "DOMAIN.CLASS"
+
