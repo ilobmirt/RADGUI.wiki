@@ -49,6 +49,12 @@ Defines the location where this panel is located.
 Defines the region where the panel is going to be used in
 > { "WINDOW", "HEADER", "CHANNELS", "TEMPORARY", "UI", "TOOLS", "TOOL_PROPS", "PREVIEW", "HUD", "NAVIGATION_BAR", "EXECUTE", "FOOTER", "TOOL_HEADER" }
 
+* ### LABEL - STRING
+Defines the Message found in the panel Header
+
+* ### CONTENT - LIST[DICT[STRING, ANY]]
+This is a list of instructions for RADGUI to interpret and render on the panel
+
 ***
 ## PROPERTIES
 This type of item defines a property group object where a collection of variables meant for user interaction can be stored.
