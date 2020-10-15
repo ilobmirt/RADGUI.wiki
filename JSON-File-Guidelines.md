@@ -36,7 +36,18 @@ This defines for RADGUI_EVENT_MANAGER what events will be tied in with the funct
 
 ***
 ## PANEL
-This type of item defines a panel object. 
+This type of item defines a panel object and what is drawn on that panel.
+
+* ### TYPE - STRING
+Should equal "PANEL"
+
+* ### SPACE - STRING
+Defines the location where this panel is located.
+> { "EMPTY", "VIEW_3D", "IMAGE_EDITOR", "NODE_EDITOR", "SEQUENCE_EDITOR", "CLIP_EDITOR", "DOPESHEET_EDITOR", "GRAPH_EDITOR", "NLA_EDITOR", "TEXT_EDITOR", "CONSOLE", "INFO", "TOPBAR", "STATUSBAR", "OUTLINER", "PROPERTIES", "FILE_BROWSER", "PREFERENCES" }
+
+* ### REGION - STRING
+Defines the region where the panel is going to be used in
+> { "WINDOW", "HEADER", "CHANNELS", "TEMPORARY", "UI", "TOOLS", "TOOL_PROPS", "PREVIEW", "HUD", "NAVIGATION_BAR", "EXECUTE", "FOOTER", "TOOL_HEADER" }
 
 ***
 ## PROPERTIES
@@ -63,10 +74,7 @@ This defines all the variables associated with the properties group. Each Dictio
 >
 > **TYPE - STRING**  
 >The type associated with the  variable.  
-> > * STRING
-> > * INTEGER
-> > * FLOAT
-> > * BOOL
+> > { "STRING", "INTEGER", "FLOAT", "BOOL" }
 
 ***
 ## OPERATOR
@@ -80,9 +88,9 @@ Represents the default text of any button made with this default button template
 
 * ### DOMAIN - STRING
 Used for referencing the Operator definition in the file
+Operators are referenced through "DOMAIN.CLASS"
 
 * ### CLASS - STRING
 Used for referencing the Operator definition in the file
-
 Operators are referenced through "DOMAIN.CLASS"
 
