@@ -30,7 +30,7 @@ This software will be described in this format
 * **Scope** - STRING
 > This defines where the property group is associated with.
 > > * SCENE
-> > * OBJECT
+> > * OBJECT  
 > Values of the properties in the property group will change if the scope is changed. If set to SCENE, then the scope will change when the SCENE is changed. If set to OBJECT, then the scope will change when the selected object is changed.
 
 ### Functions
