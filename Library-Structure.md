@@ -24,10 +24,10 @@ This software will be described in this format
 ## RADGUI_PROPERTYGROUP_SHELL(PropertyGroup)
 
 ### Variables
-* **Domain** - STRING
+* **Domain** - str
 > User defined domain where the property group resides. This should be unique to other property groups found in the same scope.
 
-* **Scope** - STRING
+* **Scope** - str
 > This defines where the property group is associated with.
 
 > > * SCENE
@@ -61,22 +61,29 @@ This software will be described in this format
 
 ### Functions
 * **CompiledExecute**(self, Context) -> None
-> Name is subject to review. Method is designed to be overwritten by child class with a dynamically generated method code when button is clicked. This function passes an event to RADGUI_EVENT_MANAGER. The structure sent is of the following.
+> Function is subject to review. Method is designed to be overwritten by child class with a dynamically generated method code when button is clicked. This function passes an event to RADGUI_EVENT_MANAGER. The structure sent is of the following.
 > > * EVENT_ID - The name given to the Button that got pressed
 > > * CONTEXT - The context in which this event was called
 > > * OBJECT_TYPE = "BUTTON"
 > > * EVENT_TYPE = "BUTTON_PRESSED"
 
 * **execute**(self, Context) -> Any
-> Overrides from parent class. Passes logic to CompiledExecute, then returns {'FINISHED'}
+> Executed when button is pressed. Passes logic to CompiledExecute, then returns {'FINISHED'}
 
 ***
 
 ## RADGUI_PANEL_SHELL(Panel)
 
 ### Variables
+* **Content** - List[Dict[str,Any]]
+>Holds the list of every rendering instruction within the Panel. 
 
 ### Functions
+* **CompiledDraw**(self, Context) -> None
+> Function is under review. Method is designed to be overwritten by child class with a dynamically generated method code when panel is to be drawn
+
+* **draw**(self, Context) -> None
+> Whenever Panel is to be drawn, this function gets called. Without Content, passes logic to CompiledDraw. Otherwise will get RADGUI_ENGINE to do the heavy lifting with drawing instructions.
 
 ***
 
