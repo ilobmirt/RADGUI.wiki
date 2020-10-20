@@ -5,18 +5,18 @@ This software will be described in this format
 > Paragraph that describes the Class
 > 
 > ### Variables
-> * **Variable 1**
+> * **Variable 1** - TYPE
 > > Description of variable 1
-> * **Variable 2**
+> * **Variable 2** - TYPE
 > > Description of variable 2
-> * **Variable n**
+> * **Variable n** - TYPE
 > > Description of variable n
 > ### Functions
-> * **Function 1**(arg1, arg2, arg_n)
+> * [_Method Type_] **Function 1**(arg1, arg2, arg_n) -> _OUTPUT TYPE_
 > > Description of function 1
-> * **Function 2**(arg1, arg2, arg_n)
+> * [_Method Type_] **Function 2**(arg1, arg2, arg_n) -> _OUTPUT TYPE_
 > > Description of function 2
-> * **Function n**(arg1, arg2, arg_n)
+> * [_Method Type_] **Function n**(arg1, arg2, arg_n) -> _OUTPUT TYPE_
 > > Description of function n
 
 ***
@@ -56,8 +56,19 @@ This software will be described in this format
 ## RADGUI_OPERATOR_SHELL(Operator)
 
 ### Variables
+* **EventID** - bpy.props.StringProperty()
+> Identifies the button being clicked. This EventID gets passed to RADGUI_EVENT_MANAGER
 
 ### Functions
+* **CompiledExecute**(self, Context) -> None
+> Name is subject to review. Method is designed to be overwritten by child class with a dynamically generated method code when button is clicked. This function passes an event to RADGUI_EVENT_MANAGER. The structure sent is of the following.
+> > * EVENT_ID - The name given to the Button that got pressed
+> > * CONTEXT - The context in which this event was called
+> > * OBJECT_TYPE = "BUTTON"
+> > * EVENT_TYPE = "BUTTON_PRESSED"
+
+* **execute**(self, Context) -> Any
+> Overrides from parent class. Passes logic to CompiledExecute, then returns {'FINISHED'}
 
 ***
 
