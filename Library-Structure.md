@@ -97,7 +97,7 @@ This software will be described in this format
 >This dictionary defines the Tags and the level they output at whenever this class is called to write messages to the console.
 
 ### Functions
-* _classmethod_ **Write**(cls, Input:str) -> None
+* _classmethod_ **Write**(cls, Input : str) -> None
 > Determines if message can be written to the console by comparing WriteTags to the OutputFilter. If so, will output the message to the console.
 
 ***
