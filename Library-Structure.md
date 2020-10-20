@@ -90,8 +90,15 @@ This software will be described in this format
 ## RADGUI_CONSOLE
 
 ### Variables
+* **OutputFilter** - DICT[str,int]
+> This dictionary limits what kind of messages are outputted to the console. Filters are made in Key Value Pairs where the Key is a Tag and the value is the maximum value a Tag can output at. Ideally, higher values of the Tag mean more verbose output for the tag. Having no content in the output filter will mean that all messages are permitted to the console.
+
+* **WriteTags** - DICT[str,int]
+>This dictionary defines the Tags and the level they output at whenever this class is called to write messages to the console.
 
 ### Functions
+* _classmethod_ **Write**(cls, Input - str) -> None
+> Determines if message can be written to the console by comparing WriteTags to the OutputFilter. If so, will output the message to the console.
 
 ***
 
