@@ -10,7 +10,7 @@ This software will be described in this format
 > * **Variable 2** - TYPE
 > > Description of variable 2
 > * **Variable n** - TYPE
-> > Description of variable n
+> > Description of variable n* **Variable 1** - TYPE
 > ### Functions
 > * [_Method Type_] **Function 1**(arg1, arg2, arg_n) -> _OUTPUT TYPE_
 > > Description of function 1
@@ -117,7 +117,7 @@ _**None**_
 * _classmethod_ **WriteProperty**(cls, ContextObject, ContextEnvironment, Command : Dict[str, Any] = {}) -> None
 > Writes a Property Object tied to a property in ContextEnvironment out to ContextObject based on data given to Command
 
-* [_classmethod_] **WriteLabel**(cls, Context, Command : Dict[str, Any] = {}) -> None
+* _classmethod_ **WriteLabel**(cls, Context, Command : Dict[str, Any] = {}) -> None
 > Writes a Label object to the Context based on data given to the Command
 
 ***
@@ -125,14 +125,41 @@ _**None**_
 ## RAD_GUI_FACTORY
 
 ### Variables
+* **JSONContent** - DICT[str, Any] = {}
+> This holds the JSON<-->Dict representation of the currently loaded RADGUI Project
+* **DynamicClasses** - List[Any] = []
+> These are the list of Dynamically Generated Classes made on the fly for Blender's Python Plugin system
+* **ManualClasses** - List[Any] = []
+> These are a list of Manually Coded Classes used in standard Blender Python Plugin Development
 
 ### Functions
+* _classmethod_ **BuildProperties**(cls, Input : Dict[str, Any]) -> Any
+> Returns a new and unique PropertyGroup Object from the RADGUI_PROPERTYGROUP_SHELL. This class is populated with all the properties defined in Input.
+
+* _classmethod_ **BuildOperator**(cls, Input : Dict[str, Any]) -> Any
+> Returns a new and unique Operator Object from the RADGUI_OPERATOR_SHELL. This class is customized based on what was provided in Input.
+
+* _classmethod_ **BuildPanel**(cls, Input : Dict[str, Any]) -> Any
+> Returns a new and unique Panel Object from the RADGUI_PANEL_SHELL. This class is customized based on what was provided in Input
+
+* _classmethod_ **LoadJSON**(cls, Input : str = "") -> bool
+> Loads a JSON project file into JSONContent. It then returns if it was successful or not
+
+* _classmethod_ **Register**(cls, InputClasses : List[Any] = []) -> bool
+> Takes the JSON currently loaded to create dynamic classes and takes the Traditionally created classes passed to InputClasses and registers them to Blender. It then returns if it was successful or not
+
+* _classmethod_ **Unregister**(cls) -> bool
+> Unregisters all Manual Classes and Dynamically generated classes, then returns if it was successful or not
 
 ***
 
 ## RADGUI_EVENT_MANAGER
 
 ### Variables
+* **Variable 1** - TYPE
+>
 
 ### Functions
+* [_Method Type_] **Function 1**(arg1, arg2, arg_n) -> _OUTPUT TYPE_
+>
 
