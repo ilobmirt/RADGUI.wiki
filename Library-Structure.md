@@ -156,10 +156,18 @@ _**None**_
 ## RADGUI_EVENT_MANAGER
 
 ### Variables
-* **Variable 1** - TYPE
->
+* **RegisteredEvents** - Dict[str, Dict[str, Any]] = {}
+> Holds all the Registered Events that call various functions when sent to this class
+
+* **IsStrict** - bool = False
+> Determines how this class handles event registration. By default _(False)_ This class will do its best to find the method that is associated with the Module.Class.Function given to it, allowing the developer to have an easier time defining it in hand-written JSON project files. Setting this to true means either the exact function defined is retrieved or nothing will be found.
 
 ### Functions
-* [_Method Type_] **Function 1**(arg1, arg2, arg_n) -> _OUTPUT TYPE_
->
+* _classmethod_ **AddEvent**(cls, MethodID : str, InputEvents : List[Dict[str, Any]]) -> None
+> Adds an event tied to a function defined in MethodID. If it already exists, will append to it. The events tied to the function are optimized to be the smallest set of unique events that are not supersets of other events in the list.
 
+* _classmethod_ **RemoveEvent**(cls, MethodID : str, InputEvents : List[Dict[str,Any]] = []) -> None
+> Removes the Registry from Registered Events based on MethodID. If InputEvents are defined, just removes the Events in that list from the registry under MethodID
+
+* _classmethod_ **HandleEvent**(cls, InputEvent : Dict[str, Any]) -> None
+> Compares the InputEvent Call to the collection of Registered Events. If one of the registered events finds itself as a subset of InputEvent, then the associated method will get called passing the InputEvent to those functions.
