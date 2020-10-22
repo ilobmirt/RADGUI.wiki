@@ -105,8 +105,20 @@ This software will be described in this format
 ## RADGUI_ENGINE
 
 ### Variables
+_**None**_
 
 ### Functions
+* _classmethod_ **Draw**(cls, Source, ContextEnvironment, Instructions : List[Dict[str, Any]] = [] ) -> None
+>Does the heavy lifting of converting dictionary list instructions and turns them into Blender Python commands
+
+* _classmethod_ **WriteOperator**(cls, Context, Command : Dict[str, Any] = {}) -> None
+> Writes an Operator object to the Context based on data given to the Command
+
+* _classmethod_ **WriteProperty**(cls, ContextObject, ContextEnvironment, Command : Dict[str, Any] = {}) -> None
+> Writes a Property Object tied to a property in ContextEnvironment out to ContextObject based on data given to Command
+
+* [_classmethod_] **WriteLabel**(cls, Context, Command : Dict[str, Any] = {}) -> None
+> Writes a Label object to the Context based on data given to the Command
 
 ***
 
