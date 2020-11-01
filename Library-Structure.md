@@ -22,6 +22,7 @@ This software will be described in this format
 ***
 
 ## RADGUI_PROPERTYGROUP_SHELL(PropertyGroup)
+This class is designed to be a template for a custom Blender3d PropertyGroup object. This PropertyGroup can register under a custom domain in a specified scope. Currently, RADGUI_FACTORY adds the properties that make up the PropertyGroup.
 
 ### Variables
 * **Domain** - str
@@ -54,6 +55,7 @@ This software will be described in this format
 ***
 
 ## RADGUI_OPERATOR_SHELL(Operator)
+This class is designed to be a template for a custom Blender3d Operator object. This Operator can register under a custom domain
 
 ### Variables
 * **EventID** - bpy.props.StringProperty()
@@ -73,6 +75,7 @@ This software will be described in this format
 ***
 
 ## RADGUI_PANEL_SHELL(Panel)
+This class is designed to be a template for a custom Blender3d Panel object. RADGUI_FACTORY will assign this Panel the appropriate bl_space_type and the appropriate bl_region_type. RADGUI_FACTORY will also populate Content with a dictionary representing the drawing instructions given to this panel.
 
 ### Variables
 * **Content** - List[Dict[str,Any]]
@@ -88,6 +91,7 @@ This software will be described in this format
 ***
 
 ## RADGUI_CONSOLE
+Provides a more intelligent content based debug output for a project over a conventional python Write statement.
 
 ### Variables
 * **OutputFilter** - DICT[str,int]
@@ -103,6 +107,7 @@ This software will be described in this format
 ***
 
 ## RADGUI_ENGINE
+Handles the JSON dictionary based draw commands and writes them to whatever object called them. Usually a Panel.
 
 ### Variables
 _**None**_
@@ -123,6 +128,7 @@ _**None**_
 ***
 
 ## RAD_GUI_FACTORY
+This class is tasked with dynamically generating the building blocks of Blender's GUI. This class also loads a single project from a JSON file.
 
 ### Variables
 * **JSONContent** - DICT[str, Any] = {}
@@ -154,6 +160,7 @@ _**None**_
 ***
 
 ## RADGUI_EVENT_MANAGER
+This class ties events that occur within the Blender GUI to various functions to be called. Events are passed to this class. If the events match or are a superset of anything registered, then it will call the associated function.
 
 ### Variables
 * **RegisteredEvents** - Dict[str, Dict[str, Any]] = {}
