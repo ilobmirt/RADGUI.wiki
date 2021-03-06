@@ -4,4 +4,4 @@ RADGUI is a software library for [Blender3d](https://www.blender.org/)'s python 
 
 ***
 
-RADGUI is available under the [Creative Commons Zero v1.0 Universal Licence](https://creativecommons.org/publicdomain/zero/1.0/)
+RADGUI is available under the [GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.en.html)
